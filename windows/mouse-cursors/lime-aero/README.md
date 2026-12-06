@@ -12,23 +12,23 @@ When working in dark themes or across remote desktop sessions (such as **Splasht
 ---
 
 ## Included Cursor Assets (14 Files)
-The `.inf` installers automatically map all 14 cursor files from this folder to their corresponding Windows pointer roles:
+The `.inf` installers automatically map all 14 cursor files from this folder to their corresponding Windows pointer roles *(the 15th Windows role, Handwriting / `NWPen`, is intentionally left empty so Windows keeps its default pen pointer)*:
 
 | File | Type | Windows Pointer Role |
 | :--- | :--- | :--- |
 | `1.cur` | Static | Normal Select (`Arrow`) |
-| `2.cur` | Static | Help Select (`Help`) |
+| `2.cur` | Static | Text Select (`IBeam`) |
 | `3.ani` | Animated | Busy (`Wait`) |
 | `4.cur` | Static | Precision Select (`Crosshair`) |
-| `5.cur` | Static | Text Select (`IBeam`) |
-| `6.cur` | Static | Unavailable (`No`) |
-| `7.cur` | Static | Vertical Resize (`SizeNS`) |
-| `8.cur` | Static | Horizontal Resize (`SizeWE`) |
-| `9.cur` | Static | Diagonal Resize 1 (`SizeNWSE`) |
-| `10.cur` | Static | Diagonal Resize 2 (`SizeNESW`) |
-| `11.cur` | Static | Move (`SizeAll`) |
-| `12.cur` | Static | Alternate Select (`UpArrow`) |
-| `g.cur` | Static | Link Select (`Hand`) & Handwriting (`NWPen`) |
+| `5.cur` | Static | Horizontal Resize (`SizeWE`) |
+| `6.cur` | Static | Help Select (`Help`) |
+| `7.cur` | Static | Link Select (`Hand`) |
+| `8.cur` | Static | Move (`SizeAll`) |
+| `9.cur` | Static | Diagonal Resize 2 (`SizeNESW`) |
+| `10.cur` | Static | Vertical Resize (`SizeNS`) |
+| `11.cur` | Static | Diagonal Resize 1 (`SizeNWSE`) |
+| `12.cur` | Static | Unavailable (`No`) |
+| `g.cur` | Static | Alternate Select (`UpArrow`) |
 | `bg.ani` | Animated | Working in Background (`AppStarting`) |
 
 ---
@@ -53,6 +53,15 @@ For a deeper look into Windows registry paths (`HKCU` vs. `HKLM`), the `.inf` fi
 
 ---
 
+## Changelog & Mapping Fix (`v1.1`)
+* **Why this fix was needed:** The original cursor package by *Negri* did not include a `.crs` or `.inf` scheme file, meaning the author was completely free in naming the individual cursor files without following any fixed numbering convention. 
+* **Our mistake:** When we created the custom `.inf` installers for this repository, we initially assumed a standard sequential numbering order—which caused several pointers (such as `IBeam`, `Help`, and `Hand`) to be mapped to the wrong Windows roles.
+* **Resolution:** After inspecting every individual cursor graphic (`LimeAero-PREVIEW.png`) and testing the scheme live on Windows, we corrected the entire 14-file mapping in both `.inf` installers, updated the asset table above, rebuilt `lime-aero.zip`, and finally renamed it to `lime-aero-V1.1.zip`. *(The initial archive had an unversioned filename).*
+
+
+---
+
 ## License
 * **Custom `.inf` Installers & Documentation:** Dedicated to the public domain under [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) by Manne Hoffmann (see also the `LICENSE` file in the root of this repository).
 * **Cursor Assets (`*.cur`, `*.ani`, `LimeAero-PREVIEW.png`):** Excluded from CC0 — these remain under the original author's [Creative Commons NonCommercial (`CC-NC`)](https://www.rw-designer.com/licenses) terms.
+
