@@ -54,5 +54,5 @@ For a deeper look into Windows registry paths (`HKCU` vs. `HKLM`), the `.inf` fi
 ---
 
 ## License
-* **Custom `.inf` Installers & Documentation:** Dedicated to the public domain under [CC0 1.0 Universal (Public Domain Dedication)](creativecommons.org/publicdomain/zero/1.0/) by Manne Hoffmann (see also the `LICENSE` file in the root of this repository).
+* **Custom `.inf` Installers & Documentation:** Dedicated to the public domain under [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) by Manne Hoffmann (see also the `LICENSE` file in the root of this repository).
 * **Cursor Assets (`*.cur`, `*.ani`, `LimeAero-PREVIEW.png`):** Excluded from CC0 — these remain under the original author's [Creative Commons NonCommercial (`CC-NC`)](https://www.rw-designer.com/licenses) terms.
