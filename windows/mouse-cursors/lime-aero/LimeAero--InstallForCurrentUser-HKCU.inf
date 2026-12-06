@@ -9,7 +9,7 @@ AddReg    = Scheme.Reg
 Scheme.Cur = 10,"%CUR_DIR%"
 
 [Scheme.Reg]
-HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,%10%\%CUR_DIR%\%help%,%10%\%CUR_DIR%\%work%,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%cross%,%10%\%CUR_DIR%\%Text%,%10%\%CUR_DIR%\%Hand%,%10%\%CUR_DIR%\%unavailiable%,%10%\%CUR_DIR%\%Vert%,%10%\%CUR_DIR%\%Horz%,%10%\%CUR_DIR%\%Dgn1%,%10%\%CUR_DIR%\%Dgn2%,%10%\%CUR_DIR%\%move%,%10%\%CUR_DIR%\%alternate%,%10%\%CUR_DIR%\%link%"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,%10%\%CUR_DIR%\%help%,%10%\%CUR_DIR%\%work%,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%cross%,%10%\%CUR_DIR%\%Text%,,%10%\%CUR_DIR%\%unavailiable%,%10%\%CUR_DIR%\%Vert%,%10%\%CUR_DIR%\%Horz%,%10%\%CUR_DIR%\%Dgn1%,%10%\%CUR_DIR%\%Dgn2%,%10%\%CUR_DIR%\%move%,%10%\%CUR_DIR%\%alternate%,%10%\%CUR_DIR%\%link%"
 
 [Scheme.Cur]
 1.cur
@@ -27,21 +27,21 @@ HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,
 g.cur
 bg.ani
 
+
 [Strings]
 CUR_DIR       = "Cursors\Lime Aero"
 SCHEME_NAME   = "Lime Aero"
 pointer       = "1.cur"
-help          = "2.cur"
+help          = "6.cur"
 work          = "bg.ani"
 busy          = "3.ani"
 cross         = "4.cur"
-Text          = "5.cur"
-Hand          = "g.cur"
-unavailiable  = "6.cur"
-Vert          = "7.cur"
-Horz          = "8.cur"
-Dgn1          = "9.cur"
-Dgn2          = "10.cur"
-move          = "11.cur"
-alternate     = "12.cur"
-link          = "g.cur"
+Text          = "2.cur"
+unavailiable  = "12.cur"
+Vert          = "10.cur"
+Horz          = "5.cur"
+Dgn1          = "11.cur"
+Dgn2          = "9.cur"
+move          = "8.cur"
+alternate     = "g.cur"
+link          = "7.cur"
