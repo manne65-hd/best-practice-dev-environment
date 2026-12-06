@@ -1,0 +1,136 @@
+# Basic Git Commands & Everyday Workflow – Cheat Sheet
+Created together with Gemini on 2026-12-06 | Manfred (Manne) Hoffmann | https://github.com/manne65-hd
+
+> **Golden Rule:** Never edit multiple interconnected files directly in the GitHub web UI. Always work in a **local clone** on a dedicated **feature/bugfix branch**, verify everything with `git diff`, and merge via a Pull Request.
+
+---
+
+## 1. Inspecting Configuration & Identities
+Check which settings are active and **which file** they come from (`system`, `global`, or `local`):
+
+```bash
+# Show all active settings with file origin
+git config --list --show-origin
+
+# Filter for user.name and user.email (works reliably in Git Bash)
+git config --list --show-origin | grep user
+```
+
+---
+
+## 2. Separating Work & Personal Accounts (Mixed Machine Setup)
+Keep your global work identity untouched (`~/.gitconfig`) and override it **only inside your personal repository** (`.git/config`):
+
+### A. Clone directly into the current empty folder (with username hint for Windows Credential Manager)
+Adding `<username>@` in front of `github.com` tells the **Windows Git Credential Manager** which GitHub account to authenticate against, preventing collisions with a work account:
+
+```bash
+# Note the trailing dot (.) to clone directly into the current empty folder
+git clone https://<username>@github.com/<username>/<repository>.git .
+```
+
+*(If already cloned, update the remote URL afterwards:)*
+```bash
+git remote set-url origin https://<username>@github.com/<username>/<repository>.git
+```
+
+### B. Set local commit author identity
+```bash
+git config --local user.name "Manfred (Manne) Hoffmann"
+git config --local user.email "your-github-email@example.com"
+```
+
+---
+
+## 3. Clean Feature / Bugfix Branch Workflow
+1. **Create and switch to a new branch** (use `feat/...` for new content, `bugfix/...` for fixes):
+   ```bash
+   git switch -c feat/my-new-feature
+   ```
+2. **Review your local changes before committing:**
+   ```bash
+   # Compact file overview (M = modified, D = deleted, ?? = untracked)
+   git status -s
+
+   # Line-by-line diff of unstaged changes (use --cached after git add)
+   git diff
+   ```
+3. **Stage and commit on the feature branch:**
+   ```bash
+   git add .
+   git commit -m "Feat: describe what you added or changed"
+   ```
+4. **Merge into `main` (choose one of two options):**
+   * **Option A — Via GitHub Pull Request (best for larger changes or visual web review):**
+     ```bash
+     git push -u origin feat/my-new-feature
+     ```
+     Then open a Pull Request on GitHub, review *Files changed*, click **Merge pull request**, and delete the remote branch.
+   * **Option B — Fast Local Solo Merge with `--no-ff` (no need to push the branch first):**
+     Using `--no-ff` (*no fast-forward*) forces a dedicated merge commit so the branch history remains visible in Git/GitHub graphs even though the branch never existed on `origin`:
+     ```bash
+     git switch main
+     git merge --no-ff feat/my-new-feature
+     git push
+     git branch -d feat/my-new-feature
+     ```
+
+---
+## 4. Generating Clean Diffs for AI Code Reviews
+While visual diff tools (such as VS Code) are great for human inspection, plain-text CLI diffs are ideal for pasting into an AI assistant for a quick pre-commit review:
+
+```bash
+# Show compact file summary + full line-by-line diff of unstaged changes
+git status -s && git diff
+
+# Same check AFTER running 'git add' (staged changes ready to commit)
+git status -s && git diff --cached
+
+# Compare your entire feature branch against main (great before opening a PR)
+git diff main...HEAD
+
+# Copy the diff directly to the Windows clipboard (Git Bash / Windows)
+git diff | clip
+```
+
+
+---
+
+## 5. Branch Overview & Cleanup
+After merging a Pull Request on GitHub, bring `main` up to date and clean up stale branches:
+
+```bash
+# Standard cleanup after a normal PR merge
+git switch main
+git pull --prune
+git branch -d feat/my-new-feature
+```
+
+### Inspect all local & remote branches
+```bash
+git fetch --prune && git branch -a -vv
+```
+
+### Delete a branch forcefully (local + remote)
+Use uppercase `-D` only if Git warns that the branch is not fully merged (e.g., after a manual reset):
+```bash
+git branch -D bugfix/old-branch
+git push origin --delete bugfix/old-branch
+```
+
+---
+
+## 6. Emergency Recovery (When Commits Landed on the Wrong Branch)
+If `main` got messy and you want `main` to match your clean branch 1:1:
+
+```bash
+# Option A: Merge changes and automatically let the other branch win any conflict
+git switch main
+git merge -X theirs origin/bugfix/clean-branch
+git push
+
+# Option B: Hard-reset main to match the clean branch identically (use with care!)
+git switch main
+git reset --hard origin/bugfix/clean-branch
+git push --force-with-lease
+```
