@@ -34,7 +34,7 @@ The `.inf` installers automatically map all 14 cursor files from this folder to 
 ---
 
 ## Quick Installation (Windows 10 / 11)
-1. **Fastest way (no cloning required):** Open the pre-packaged **[`lime-aero.zip`](lime-aero.zip)** directly from this folder, click **Download raw file** on GitHub, and extract the archive into a local folder. *(Alternatively, you can clone the entire repository).*
+1. **Fastest way (no cloning required):** Open the pre-packaged **[`lime-aero-V1.1.zip`](lime-aero-V1.1.zip)** directly from this folder, click **Download raw file** on GitHub, and extract the archive into a local folder. *(Alternatively, you can clone the entire repository).*
 2. Choose your preferred installation scope inside the extracted folder:
    * **`LimeAero--InstallForCurrentUser-HKCU.inf`** — Installs the scheme for your current Windows user profile only (no admin rights required).
    * **`LimeAero--InstallForAllUsers-HKLM(asAdmin).inf`** — Installs the scheme system-wide for all existing and future users on the machine (requires administrator privileges).
