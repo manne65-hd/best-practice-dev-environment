@@ -77,6 +77,7 @@ git config --local user.email "your-github-email@example.com"
 
 ---
 ## 4. Generating Clean Diffs for AI Code Reviews
+
 While visual diff tools (such as VS Code) are great for human inspection, plain-text CLI diffs are ideal for pasting into an AI assistant for a quick pre-commit review:
 
 ```bash
@@ -89,10 +90,26 @@ git status -s && git diff --cached
 # Compare your entire feature branch against main (great before opening a PR)
 git diff main...HEAD
 
-# Copy the diff directly to the Windows clipboard (Git Bash / Windows)
-git diff | clip
+# Print full output in terminal without 'less' pagination (':' prompt)
+git --no-pager diff --cached
+
+# Copy the diff directly to the clipboard (avoids pager & terminal selection)
+git diff --cached | clip    # Windows (Git Bash / PowerShell)
+git diff --cached | pbcopy  # macOS
 ```
 
+### Inspecting Brand-New (Untracked) Files
+
+Git ignores untracked (`??`) files until they are registered in the index, which is why `git diff` appears empty on newly created files. Use `-N` (*intent-to-add*) to include new files in `git diff` before fully staging them:
+
+```bash
+# Register new files as intent-to-add and inspect their full content
+git add -N . && git status -s && git diff
+
+# Or pipe directly to clipboard for an AI review
+git add -N . && git diff | clip    # Windows
+git add -N . && git diff | pbcopy  # macOS
+```
 
 ---
 
