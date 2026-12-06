@@ -11,7 +11,7 @@ Each cursor set folder includes:
 
 | Cursor Set | Style & Use Case | Author & Original Source | Quick Download |
 | :--- | :--- | :--- | :--- |
-| **[Lime Aero](lime-aero/)** | High-visibility lime-green Aero design; great contrast on both light and dark backgrounds | Negri ([RealWorld Designer](http://www.rw-designer.com/cursor-set/lime-aero)) | [`lime-aero.zip`](lime-aero/lime-aero.zip) |
+| **[Lime Aero](lime-aero/)** | High-visibility lime-green Aero design; great contrast on both light and dark backgrounds | Negri ([RealWorld Designer](http://www.rw-designer.com/cursor-set/lime-aero)) | [`lime-aero-V1.1.zip`](lime-aero/lime-aero-V1.1.zip) |
 
 ---
 
