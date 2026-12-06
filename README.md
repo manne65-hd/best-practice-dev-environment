@@ -1,15 +1,21 @@
 # best-practice-dev-environment
-This is my collection of best practices for my (software) development environment.
+
+My personal collection of setup guides, workflow notes, and tool configurations for building clean, reproducible development machines.
 
 ## Categories
-* **[Git & GitHub Best Practices](git-GitHub/)** *(includes the [Basic Git Commands & Everyday Workflow – Cheat Sheet](git-GitHub/Git-Basic-Commands-Cheat-Sheet.md))*
-* **[My collection of Windows mouse-cursor-sets](windows/mouse-cursors/)** *(includes the [Lime Aero Cursor Set](windows/mouse-cursors/lime-aero/) and the [Windows Cursor Cheat Sheet](windows/mouse-cursors/Windows-Cursor-Cheat-Sheet.md))*
 
----
+- **[Git & GitHub](./git-GitHub/)**
+  - [Git Basic Commands Cheat Sheet](./git-GitHub/Git-Basic-Commands-Cheat-Sheet.md)
+  - [PHP Auto-Switching via Git Hooks](./git-GitHub/PHP-AutoSwitching-via-git-hooks.md)
+- **[Windows](./windows/README.md)**
+  - [PHP / Laravel / Vue Setup Guide](./windows/dev-setup-php-laravel.md)
+  - [Windows Mouse-Cursor Sets](./windows/mouse-cursors/README.md)
+- **[macOS](./mac-os/README.md)**
+  - [PHP / Laravel / Vue Setup Guide](./mac-os/dev-setup-php-laravel.md)
 
 ## Roadmap
-Cheat-sheets and setup guides for setting up my development environments on:
-* [ ] **Windows** *(in progress – see [Mouse Cursors](windows/mouse-cursors/))*
-* [ ] **macOS**
-* [ ] **Linux** *(most likely Ubuntu)*
-* [ ] *Yet to be decided ...*
+
+- [x] **Windows** *(base PHP/Laravel/Vue stack & cursor customization)*
+- [x] **macOS** *(base PHP/Laravel/Vue stack via Homebrew & Herd)*
+- [ ] **Linux** *(Ubuntu server & desktop setup)*
+- [ ] *More workflows to follow ...*
