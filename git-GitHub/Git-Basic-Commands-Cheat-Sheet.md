@@ -67,10 +67,10 @@ git config --local user.email "your-github-email@example.com"
      ```
      Then open a Pull Request on GitHub, review *Files changed*, click **Merge pull request**, and delete the remote branch.
    * **Option B — Fast Local Solo Merge with `--no-ff` (no need to push the branch first):**
-     Using `--no-ff` (*no fast-forward*) forces a dedicated merge commit so the branch history remains visible in Git/GitHub graphs even though the branch never existed on `origin`:
+     Using `--no-ff` (*no fast-forward*) forces a dedicated merge commit so the branch history remains visible in Git/GitHub graphs even though the branch never existed on `origin`. Adding `--no-edit` accepts the default merge commit message without opening an editor:
      ```bash
      git switch main
-     git merge --no-ff feat/my-new-feature
+     git merge --no-ff --no-edit feat/my-new-feature
      git push
      git branch -d feat/my-new-feature
      ```
@@ -118,6 +118,12 @@ git branch -D bugfix/old-branch
 git push origin --delete bugfix/old-branch
 ```
 
+### Visual branch & commit graph
+Open Git's built-in history viewer in the background (`&` keeps your terminal prompt usable):
+```bash
+gitk --all &
+```
+
 ---
 
 ## 6. Emergency Recovery (When Commits Landed on the Wrong Branch)
@@ -133,4 +139,27 @@ git push
 git switch main
 git reset --hard origin/bugfix/clean-branch
 git push --force-with-lease
+```
+
+---
+
+## TWEAKS to replace nerdy default-behaviour with more convenient alternatives
+
+### 1. Replace Vim with VS Code as Git's default editor
+By default, Git falls back to **Vim** whenever it needs a commit or merge message—trapping many developers in a terminal editor they never asked for *(see [scary Vim screenshot](Screenshots/git-Bash-Triggers-Vim.png))*.  
+Configure VS Code to open a regular tab instead and wait until you close it:
+```bash
+git config --global core.editor "code --wait"
+```
+
+### 2. Skip the editor prompt completely on local `--no-ff` merges
+When performing a local solo merge (`--no-ff`), pass `--no-edit` to accept Git's auto-generated merge message (`Merge branch '...'`) immediately without opening any editor at all:
+```bash
+git merge --no-ff --no-edit feat/my-new-feature
+```
+
+### 3. Open Git's built-in visual commit graph in the background
+Instead of deciphering ASCII art in `git log --graph`, launch `gitk` with a trailing `&` so your terminal prompt stays usable:
+```bash
+gitk --all &
 ```
