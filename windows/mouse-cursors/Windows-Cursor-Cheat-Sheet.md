@@ -1,5 +1,5 @@
 # Windows Mouse Cursors & Schemes – Cheat Sheet
-Created together with Gemini on 2026-12-06 | Manfred(Manne) Hoffmann | https://github.com
+Created together with Gemini on 2026-12-06 | Manfred (Manne) Hoffmann | https://github.com/manne65-hd
 
 ## 1. Direct Access to Classic Pointer Settings
 * **Run (`Win + R`):** `control main.cpl,,1`
@@ -34,20 +34,28 @@ Windows merges two registry locations into the "Scheme" dropdown menu:
 
 ---
 
-## 4. Order of the 15 Pointers in the Registry List
-The comma-separated string in `Schemes` always follows this exact fixed order:
-1. Normal Select (`Arrow`)
-2. Help Select (`Help`)
-3. Working in Background (`AppStarting`)
-4. Busy (`Wait`)
-5. Precision Select (`Crosshair`)
-6. Text Select (`IBeam` – especially important for contrast on dark backgrounds / remote desktop tools like Splashtop)
-7. Handwriting (`NWPen` – often empty/default if not included in the set)
-8. Unavailable (`No`)
-9. Vertical Resize (`SizeNS`)
-10. Horizontal Resize (`SizeWE`)
-11. Diagonal Resize 1 (`SizeNWSE`)
-12. Diagonal Resize 2 (`SizeNESW`)
-13. Move (`SizeAll`)
-14. Alternate Select (`UpArrow`)
-15. Link Select (`Hand`)
+## 4. Order of the Pointers in the Registry List (15 Classic vs. 17 Modern)
+While modern **Windows 10 (1903+) and Windows 11** expose **17 pointer roles** in the Mouse Properties dialog (`main.cpl,,1`), the legacy `.inf` scheme format (`...\Control Panel\Cursors\Schemes`) only stores a comma-separated list of the **first 15 classic roles**:
+
+| # | Windows Role Name | Registry Value Name (`HKCU\Control Panel\Cursors`) | Supported in `.inf` `Schemes`? |
+| :--- | :--- | :--- | :--- |
+| 1 | Normal Select | `Arrow` | Yes (Pos. 1) |
+| 2 | Help Select | `Help` | Yes (Pos. 2) |
+| 3 | Working in Background | `AppStarting` | Yes (Pos. 3) |
+| 4 | Busy | `Wait` | Yes (Pos. 4) |
+| 5 | Precision Select | `Crosshair` | Yes (Pos. 5) |
+| 6 | Text Select | `IBeam` | Yes (Pos. 6) |
+| 7 | Handwriting | `NWPen` | Yes (Pos. 7 — often left empty `,,` in custom sets) |
+| 8 | Unavailable | `No` | Yes (Pos. 8) |
+| 9 | Vertical Resize | `SizeNS` | Yes (Pos. 9) |
+| 10 | Horizontal Resize | `SizeWE` | Yes (Pos. 10) |
+| 11 | Diagonal Resize 1 | `SizeNWSE` | Yes (Pos. 11) |
+| 12 | Diagonal Resize 2 | `SizeNESW` | Yes (Pos. 12) |
+| 13 | Move | `SizeAll` | Yes (Pos. 13) |
+| 14 | Alternate Select | `UpArrow` | Yes (Pos. 14) |
+| 15 | Link Select | `Hand` | Yes (Pos. 15) |
+| 16 | **Location Select** *(Windows 10 1903+)* | `Pin` | **No** (falls back to active/default system pointer) |
+| 17 | **Person Select** *(Windows 10 1903+)* | `Person` | **No** (falls back to active/default system pointer) |
+
+* **Why Roles 16 & 17 remain default:** Because Microsoft never extended the comma-separated `Schemes` string format beyond 15 entries, applying an `.inf`-installed scheme leaves **Location Select (`Pin`)** and **Person Select (`Person`)** untouched—Windows automatically keeps its built-in default pointers for those two slots (as well as any intentionally blank slot like #7 `NWPen`).
+
